@@ -95,11 +95,10 @@ capacity: 12,
 **Also fill in:**
 - `waiverText`: your waiver/consent statement
 - `paymentInstructions`: how parents pay (shown after sign-up and in their email)
-- `coaches`: e.g. `"Burke Wade & Your Name"`
 
-**Your logo:** on the repo's main page open the **images** folder → **Add file → Upload files** → drop your logo
-(e.g. `logo.png`) → **Commit changes**. Then in config.js change `logo: "images/logo.svg"` to
-`logo: "images/logo.png"`.
+**Changing the logo later:** your logo is `images/logo.webp`. To use a different one, open the **images**
+folder → **Add file → Upload files** → drop the new file (e.g. `new-logo.png`) → **Commit changes**. Then in
+config.js change `logo: "images/logo.webp"` to `logo: "images/new-logo.png"`.
 
 ⚠️ **Three rules**
 1. Keep the quotes and the comma at the end of each line. If the site goes blank, a quote or comma is missing.

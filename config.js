@@ -23,17 +23,17 @@ window.FACEOFF_CONFIG = {
 
   /* ---- Branding --------------------------------------------------- */
   businessName: "901 Face Off",
-  tagline: "Specialized faceoff training in Memphis. One-hour, hands-on sessions over Christmas break.",
-  logo: "images/logo.svg",        // Drop your logo in /images and change this, e.g. "images/logo.png"
+  tagline: "Specialized faceoff training in Memphis. One-hour, hands-on sessions",
+  logo: "images/logo.webp",       // To use a different logo: upload it to /images and change this, e.g. "images/new-logo.png"
   instagram: "901faceoff",        // No @ sign
-  coaches: "Burke Wade & co-founder",   // Shown in the footer. TBD: put both names here.
+  coaches: "Asa Nischwitz and Burke Wade",   // Footer shows "Coached by ..."
   contactEmail: "",               // Optional. Shown in the footer if filled in.
 
   /* ---- Defaults for every session ---------------------------------
      A session uses these unless it has its own value below. */
   defaults: {
     location: "TBD",              // e.g. "MUS Hyde Stadium, 6191 Park Ave"
-    price: "TBD",                 // e.g. "$40" or "$40 per session"
+    price: "$40",                 // e.g. "$40" or "$40 per session"
     capacity: "TBD",              // Number of spots, e.g. 12. "TBD" = no limit yet (shows "Open").
     lengthMinutes: 60
   },

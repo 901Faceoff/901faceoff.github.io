@@ -71,7 +71,7 @@ h3 { font-size: 1.2rem; font-weight: 600; }
   padding: 48px 0 56px;
 }
 .hero-inner { display: flex; flex-direction: column; align-items: center; }
-.logo { width: 112px; height: auto; margin-bottom: 18px; filter: drop-shadow(0 6px 18px rgba(0,0,0,.35)); }
+.logo { width: clamp(140px, 40vw, 170px); height: auto; margin-bottom: 20px; filter: drop-shadow(0 8px 20px rgba(0,0,0,.4)); }
 .eyebrow { color: var(--steel); font-size: .95rem; font-weight: 500; letter-spacing: .12em; margin: 0 0 6px; }
 .hero h1 { color: #fff; font-size: clamp(3rem, 15vw, 5.2rem); font-weight: 700; margin: 0 0 12px; letter-spacing: .01em; }
 .tagline { max-width: 30em; margin: 0 auto 28px; font-size: 1.08rem; color: #DCE6F0; }

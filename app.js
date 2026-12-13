@@ -216,9 +216,11 @@
     if (PREVIEW) $("preview-banner").hidden = false;
     if (CFG.businessName) { $("business-name").textContent = CFG.businessName; }
     $("tagline").textContent = CFG.tagline || "";
-    if (CFG.logo) {
-      var logo = $("logo");
-      logo.onerror = function () { logo.onerror = null; logo.src = "images/logo.svg"; };
+    // The page already shows the logo named in index.html. Only swap if config.js names a
+    // different file, and fall back to the original if that file can't be loaded.
+    var logo = $("logo"), defaultLogo = logo.getAttribute("src");
+    if (CFG.logo && CFG.logo !== defaultLogo) {
+      logo.onerror = function () { logo.onerror = null; logo.src = defaultLogo; };
       logo.src = CFG.logo;
     }
     var gradeSel = $("grade");
