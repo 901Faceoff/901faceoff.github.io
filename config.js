@@ -1,0 +1,78 @@
+/* =====================================================================
+   901 FACE OFF — SITE SETTINGS
+   ---------------------------------------------------------------------
+   This is the ONLY file you need to edit to change times, location,
+   price, spots, waiver text or payment instructions.
+
+   Editing tips:
+   - Keep the quotes "..." around text, and the comma at the end of lines.
+   - "TBD" (or leaving a value empty "") shows as "TBA" on the site.
+   - After editing, re-upload the whole folder to Netlify (see README).
+   ===================================================================== */
+
+window.FACEOFF_CONFIG = {
+
+  /* ---- Connection to your Google Sheet ----------------------------
+     Paste your Apps Script "Web app URL" here (step 1 in the README).
+     While this is empty the site runs in PREVIEW MODE: nothing is saved,
+     and a yellow banner says so. */
+  appsScriptUrl: "",
+
+  /* Turn all sign-ups off (for example, when you're done) with false. */
+  signupsOpen: true,
+
+  /* ---- Branding --------------------------------------------------- */
+  businessName: "901 Face Off",
+  tagline: "Specialized faceoff training in Memphis. One-hour, hands-on sessions over Christmas break.",
+  logo: "images/logo.svg",        // Drop your logo in /images and change this, e.g. "images/logo.png"
+  instagram: "901faceoff",        // No @ sign
+  coaches: "Burke Wade & co-founder",   // Shown in the footer. TBD: put both names here.
+  contactEmail: "",               // Optional. Shown in the footer if filled in.
+
+  /* ---- Defaults for every session ---------------------------------
+     A session uses these unless it has its own value below. */
+  defaults: {
+    location: "TBD",              // e.g. "MUS Hyde Stadium, 6191 Park Ave"
+    price: "TBD",                 // e.g. "$40" or "$40 per session"
+    capacity: "TBD",              // Number of spots, e.g. 12. "TBD" = no limit yet (shows "Open").
+    lengthMinutes: 60
+  },
+
+  /* ---- Sessions ---------------------------------------------------
+     One line per time slot. To add a second slot on a day, copy the line,
+     give it a NEW id (e.g. "dec21-b"), and set its start time.
+     - id:    never change an id once people have signed up for it.
+     - date:  YYYY-MM-DD
+     - start: e.g. "4:00 PM". The end time is worked out from lengthMinutes.
+     - You can also add location, price or capacity to any one line to
+       override the defaults, e.g.
+       { id: "dec21-b", date: "2026-12-21", start: "6:00 PM", capacity: 8 },
+  */
+  sessions: [
+    { id: "dec21-a", date: "2026-12-21", start: "TBD" },
+    { id: "dec22-a", date: "2026-12-22", start: "TBD" },
+    { id: "dec23-a", date: "2026-12-23", start: "TBD" },
+    { id: "dec28-a", date: "2026-12-28", start: "TBD" },
+    { id: "dec29-a", date: "2026-12-29", start: "TBD" }
+  ],
+
+  /* ---- Form choices ----------------------------------------------- */
+  grades: ["4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"],
+  schools: [
+    { value: "PDS", label: "Presbyterian Day School (PDS)" },
+    { value: "Houston", label: "Houston High School" },
+    { value: "CBHS", label: "Christian Brothers High School (CBHS)" },
+    { value: "MUS", label: "Memphis University School (MUS)" }
+    // "Other" with a text box is always added at the end automatically.
+  ],
+  experienceLevels: ["New", "Some experience", "Experienced"],
+
+  /* ---- Waiver / consent (REQUIRED checkbox) -----------------------
+     TBD: Replace with your own statement. Use \n\n for a new paragraph. */
+  waiverText: "TBD: Your waiver / consent statement goes here.",
+  waiverCheckboxLabel: "I am the player's parent or guardian and I agree to the statement above.",
+
+  /* ---- Payment (no payments are taken on the site) ----------------
+     Shown on the confirmation screen and in the confirmation email. */
+  paymentInstructions: "TBD: How to pay (for example Venmo @yourname, cash or check at the first session)."
+};

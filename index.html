@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>901 Face Off | Christmas Break Faceoff Training</title>
+  <meta name="description" content="Sign up for one-hour lacrosse faceoff training sessions in Memphis over Christmas break 2026.">
+  <meta name="theme-color" content="#0B2545">
+  <meta property="og:title" content="901 Face Off | Christmas Break Faceoff Training">
+  <meta property="og:description" content="One-hour faceoff sessions in Memphis, Dec 21–29. Sign up online.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="preview-banner" class="preview-banner" hidden>
+    Preview mode: sign-ups are <strong>not saved</strong>. Add your Apps Script URL in config.js.
+  </div>
+
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <img id="logo" class="logo" src="images/logo.svg" alt="901 Face Off logo" width="120" height="142">
+      <p class="eyebrow">Memphis, TN &middot; Christmas Break 2026</p>
+      <h1 id="business-name">901 Face Off</h1>
+      <p id="tagline" class="tagline"></p>
+      <a href="#signup" class="btn btn-primary btn-lg">Sign up</a>
+      <a href="#sessions" class="hero-link">See session dates</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="sessions" class="section">
+      <div class="wrap">
+        <h2>Sessions</h2>
+        <p class="section-lead">Each session is one hour. Pick as many as you like.</p>
+        <div id="session-list" class="session-list" aria-live="polite"></div>
+        <p id="counts-note" class="small muted" hidden></p>
+      </div>
+    </section>
+
+    <section id="signup" class="section section-gray">
+      <div class="wrap narrow">
+        <div id="form-view">
+          <h2>Sign up</h2>
+          <p class="section-lead">Takes about 2 minutes. Fields marked <span class="req">*</span> are required.</p>
+
+          <div id="form-error" class="alert alert-error" role="alert" tabindex="-1" hidden></div>
+
+          <form id="signup-form" novalidate>
+            <fieldset class="card">
+              <legend>Player</legend>
+              <div class="row-2">
+                <div class="field">
+                  <label for="playerFirst">First name <span class="req">*</span></label>
+                  <input id="playerFirst" name="playerFirst" type="text" autocomplete="off" autocapitalize="words" maxlength="50" required>
+                  <p class="field-error" id="playerFirst-error"></p>
+                </div>
+                <div class="field">
+                  <label for="playerLast">Last name <span class="req">*</span></label>
+                  <input id="playerLast" name="playerLast" type="text" autocomplete="off" autocapitalize="words" maxlength="50" required>
+                  <p class="field-error" id="playerLast-error"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="grade">Grade (this school year) <span class="req">*</span></label>
+                <select id="grade" name="grade" required>
+                  <option value="">Choose grade</option>
+                </select>
+                <p class="field-error" id="grade-error"></p>
+              </div>
+
+              <div class="field">
+                <span class="label" id="school-label">School <span class="req">*</span></span>
+                <div id="school-options" class="choice-list" role="radiogroup" aria-labelledby="school-label"></div>
+                <div id="school-other-wrap" class="field nested" hidden>
+                  <label for="schoolOther">School name <span class="req">*</span></label>
+                  <input id="schoolOther" name="schoolOther" type="text" maxlength="80">
+                </div>
+                <p class="field-error" id="school-error"></p>
+              </div>
+
+              <div class="field">
+                <span class="label" id="exp-label">Faceoff experience <span class="req">*</span></span>
+                <div id="experience-options" class="segmented" role="radiogroup" aria-labelledby="exp-label"></div>
+                <p class="field-error" id="experience-error"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="card">
+              <legend>Parent / guardian</legend>
+              <div class="field">
+                <label for="parentName">Full name <span class="req">*</span></label>
+                <input id="parentName" name="parentName" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required>
+                <p class="field-error" id="parentName-error"></p>
+              </div>
+              <div class="field">
+                <label for="parentEmail">Email <span class="req">*</span></label>
+                <input id="parentEmail" name="parentEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" required>
+                <p class="field-error" id="parentEmail-error"></p>
+              </div>
+              <div class="field">
+                <label for="parentPhone">Mobile phone <span class="req">*</span></label>
+                <input id="parentPhone" name="parentPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(901) 555-1234" maxlength="20" required>
+                <p class="field-error" id="parentPhone-error"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="card">
+              <legend>Sessions <span class="req">*</span></legend>
+              <p class="small muted">Choose one or more.</p>
+              <div id="session-checkboxes" class="session-checks"></div>
+              <p class="field-error" id="sessions-error"></p>
+            </fieldset>
+
+            <fieldset class="card">
+              <legend>Anything else?</legend>
+              <div class="field">
+                <label for="notes">Notes <span class="muted">(optional)</span></label>
+                <textarea id="notes" name="notes" rows="3" maxlength="1000" placeholder="Position, goals, injuries we should know about, etc."></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset class="card">
+              <legend>Waiver &amp; consent <span class="req">*</span></legend>
+              <div id="waiver-text" class="waiver-box" tabindex="0"></div>
+              <label class="check">
+                <input id="waiver" name="waiver" type="checkbox" required>
+                <span id="waiver-label"></span>
+              </label>
+              <p class="field-error" id="waiver-error"></p>
+            </fieldset>
+
+            <!-- Hidden from people; catches spam bots. -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button id="submit-btn" type="submit" class="btn btn-primary btn-lg btn-block">Complete sign-up</button>
+            <p id="closed-note" class="alert alert-info" hidden>Sign-ups are closed right now.</p>
+          </form>
+        </div>
+
+        <div id="confirm-view" class="confirm" hidden tabindex="-1">
+          <div class="confirm-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2>You're signed up!</h2>
+          <p id="confirm-intro" class="section-lead"></p>
+          <div class="card">
+            <h3>Sessions</h3>
+            <ul id="confirm-sessions" class="confirm-list"></ul>
+          </div>
+          <div class="card">
+            <h3>Payment</h3>
+            <p id="confirm-payment" class="prewrap"></p>
+          </div>
+          <p id="confirm-email-note" class="small muted"></p>
+          <button id="another-btn" type="button" class="btn btn-outline btn-block">Sign up another player</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer-name">901 Face Off</p>
+      <p id="footer-coaches" class="small"></p>
+      <p class="footer-links">
+        <a id="ig-link" href="https://instagram.com/901faceoff" rel="noopener">@901faceoff</a>
+        <span id="footer-email"></span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
