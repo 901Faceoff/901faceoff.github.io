@@ -16,7 +16,7 @@ window.FACEOFF_CONFIG = {
      Paste your Apps Script "Web app URL" here (step 1 in the README).
      While this is empty the site runs in PREVIEW MODE: nothing is saved,
      and a yellow banner says so. */
-  appsScriptUrl: "",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbyJ-B_If3ap3RN7RbgW47X3o0bAeKq-j7cWolnSrlg4y5mPO7zx2jq06H--FaRoubuG/exec",
 
   /* Turn all sign-ups off (for example, when you're done) with false. */
   signupsOpen: true,
