@@ -437,7 +437,15 @@
         el("span", { className: "muted", text: show(s.location, "Location TBA") })
       ]));
     });
-    $("confirm-payment").textContent = CFG.paymentInstructions || "";
+    var payText = isTBD(CFG.paymentInstructions) ? "" : String(CFG.paymentInstructions);
+    $("confirm-payment").textContent = payText;
+    $("confirm-payment").hidden = !payText;
+    // Optional "Pay with Venmo" style button. It opens in a new tab so this confirmation stays put.
+    var pl = CFG.paymentLink || {}, payLink = $("confirm-pay-link");
+    var hasLink = typeof pl.url === "string" && /^https?:\/\//i.test(pl.url.trim());
+    payLink.hidden = !hasLink;
+    if (hasLink) { payLink.href = pl.url.trim(); payLink.textContent = pl.label || "Pay online"; }
+    $("confirm-payment-card").hidden = !payText && !hasLink;
     $("confirm-email-note").textContent = res.preview
       ? "Preview mode: this sign-up was not saved and no email was sent."
       : res.emailSent ? "We emailed a copy to " + d.parentEmail + ". Check your spam folder if you don't see it."

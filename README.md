@@ -91,8 +91,9 @@ To limit spots, change `"TBD"` to a plain number with no quotes, e.g. `capacity:
 { id: "dec29-shoot", date: "2026-12-29", start: "12:30 PM", title: "Shooting and Stick Skills Session" },
 ```
 
-**Still to fill in:**
-- `paymentInstructions`: how parents pay (shown after sign-up and in their email)
+**Payment** (shown after sign-up and in the parent's email):
+- `paymentInstructions`: the payment text, e.g. `"We accept Venmo or cash."`
+- `paymentLink`: the **Pay with Venmo** button. Change `url` to use a different link, or set `url: ""` to hide the button.
 
 **Changing the logo later:** your logo is `images/logo.webp`. To use a different one, open the **images**
 folder → **Add file → Upload files** → drop the new file (e.g. `new-logo.png`) → **Commit changes**. Then in

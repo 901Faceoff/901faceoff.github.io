@@ -273,6 +273,15 @@ function sendEmails_(d, picked, cfg, signupId) {
   }).join('');
 
   if (SEND_PARENT_EMAIL && MailApp.getRemainingDailyQuota() > 1) {
+    // Payment text plus an optional "Pay with Venmo" style button (paymentLink in config.js).
+    var payText = isTBD_(cfg.paymentInstructions) ? '' : String(cfg.paymentInstructions);
+    var pl = cfg.paymentLink || {};
+    var payUrl = typeof pl.url === 'string' && /^https?:\/\//i.test(pl.url.trim()) ? pl.url.trim() : '';
+    var payment = (payText || payUrl) ? '<p style="margin-top:18px"><strong>Payment</strong><br>' +
+      esc_(payText).replace(/\n/g, '<br>') +
+      (payUrl ? (payText ? '<br>' : '') + '<a href="' + esc_(payUrl) + '" style="display:inline-block;margin-top:10px;' +
+        'background:#0B2545;color:#ffffff;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:bold">' +
+        esc_(pl.label || 'Pay online') + '</a>' : '') + '</p>' : '';
     var html =
       '<div style="font-family:Arial,sans-serif;font-size:15px;color:#16202C;max-width:560px">' +
       '<div style="background:#0B2545;color:#fff;padding:18px 20px;border-radius:10px 10px 0 0">' +
@@ -281,7 +290,7 @@ function sendEmails_(d, picked, cfg, signupId) {
       '<p>Hi ' + esc_(d.parentName) + ',</p>' +
       '<p><strong>' + esc_(d.playerFirst + ' ' + d.playerLast) + '</strong> is signed up for:</p>' +
       '<ul style="padding-left:18px">' + list + '</ul>' +
-      '<p style="margin-top:18px"><strong>Payment</strong><br>' + esc_(cfg.paymentInstructions || '').replace(/\n/g, '<br>') + '</p>' +
+      payment +
       '<p>Questions? Just reply to this email or DM us on Instagram @' + esc_(cfg.instagram || '901faceoff') + '.</p>' +
       '<p style="color:#5B6878;font-size:13px">Confirmation #' + esc_(signupId) + '</p>' +
       '</div></div>';

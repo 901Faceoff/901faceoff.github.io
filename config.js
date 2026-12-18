@@ -77,5 +77,7 @@ window.FACEOFF_CONFIG = {
 
   /* ---- Payment (no payments are taken on the site) ----------------
      Shown on the confirmation screen and in the confirmation email. */
-  paymentInstructions: "TBD: How to pay (for example Venmo @yourname, cash or check at the first session)."
+  paymentInstructions: "We accept Venmo or cash.",
+  // The button under the payment text. To hide it, leave the url empty: url: ""
+  paymentLink: { label: "Pay with Venmo", url: "https://venmo.com/code?user_id=3199282769297408548" }
 };

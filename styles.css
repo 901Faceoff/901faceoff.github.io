@@ -245,7 +245,7 @@ input:focus, select:focus, textarea:focus {
 .check input { width: 24px; height: 24px; flex: 0 0 24px; margin: 0; accent-color: var(--navy); }
 
 .waiver-box {
-  max-height: 360px; overflow: auto; background: var(--gray); border-radius: 10px;
+  max-height: 180px; overflow: auto; background: var(--gray); border-radius: 10px;
   padding: 14px; font-size: .92rem; color: #354150; white-space: pre-line;
   border: 1px solid var(--gray-line);
 }
