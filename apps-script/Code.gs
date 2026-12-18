@@ -70,7 +70,7 @@ function doPost(e) {
   for (var i = 0; i < ids.length; i++) {
     var s = byId[ids[i]];
     if (!s) return json_({ ok: false, error: 'One of the sessions you picked is no longer offered. Please refresh the page and try again.' });
-    if (s.date < today) return json_({ ok: false, error: s.dateLong + ' has already happened. Please uncheck it.' });
+    if (s.date < today) return json_({ ok: false, error: capitalize_(s.name) + ' has already happened. Please uncheck it.' });
     picked.push(s);
   }
 
@@ -244,14 +244,19 @@ function normalizeSessions_(cfg) {
     var cap = s.capacity !== undefined ? s.capacity : def.capacity;
     cap = isTBD_(cap) ? null : parseInt(cap, 10);
     var len = +(s.lengthMinutes || def.lengthMinutes || 60);
+    var title = s.title !== undefined ? s.title : def.title;
     var o = {
       id: String(s.id), date: String(s.date),
       capacity: cap > 0 ? cap : null,
       location: s.location !== undefined ? s.location : def.location,
+      title: isTBD_(title) ? '' : String(title).trim(),
       time: timeLabel_(s.start, len),
       dateLong: DOWS_LONG[dow] + ', ' + MONTHS[+p[1] - 1] + ' ' + (+p[2])
     };
-    o.label = o.dateLong + ' · ' + o.time;
+    // e.g. "Monday, Dec 21 · 2:00 – 3:00 PM · Face Off Session" (this is what the sheet's Session column shows)
+    o.label = [o.dateLong, o.time, o.title].filter(function (x) { return x; }).join(' · ');
+    // e.g. "the Face Off Session on Monday, Dec 21" (used inside messages)
+    o.name = o.title ? 'the ' + o.title + ' on ' + o.dateLong : o.dateLong;
     return o;
   });
 }
@@ -262,8 +267,9 @@ function sendEmails_(d, picked, cfg, signupId) {
   var owner = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
   var sent = false;
   var list = picked.map(function (s) {
-    return '<li style="margin:0 0 8px"><strong>' + esc_(s.dateLong) + '</strong><br>' + esc_(s.time) + ' · ' +
-      esc_(isTBD_(s.location) ? 'Location TBA' : s.location) + '</li>';
+    return '<li style="margin:0 0 10px"><strong>' + esc_(s.dateLong + ' · ' + s.time) + '</strong>' +
+      (s.title ? '<br>' + esc_(s.title) : '') +
+      '<br>' + esc_(isTBD_(s.location) ? 'Location TBA' : s.location) + '</li>';
   }).join('');
 
   if (SEND_PARENT_EMAIL && MailApp.getRemainingDailyQuota() > 1) {
@@ -301,6 +307,7 @@ function sendEmails_(d, picked, cfg, signupId) {
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function esc_(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function uniq_(a) { var seen = {}; return a.map(String).filter(function (x) { return seen[x] ? false : (seen[x] = true); }); }
-function listNames_(ss) { return ss.map(function (s) { return s.dateLong; }).join(' and '); }
+function listNames_(ss) { return ss.map(function (s) { return s.name; }).join(' and '); }
+function capitalize_(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 /** Stops typed text like "=SUM(...)" from being treated as a formula. */
 function safeCell_(v) { return (typeof v === 'string' && /^[=+\-@\t\r]/.test(v)) ? "'" + v : v; }

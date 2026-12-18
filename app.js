@@ -85,9 +85,13 @@
       capacity: toCapacity(s.capacity !== undefined ? s.capacity : defaults.capacity),
       length: len
     };
+    var title = s.title !== undefined ? s.title : defaults.title;
+    o.title = isTBD(title) ? "" : String(title).trim();
     o.time = timeLabel(o.start, len);
     o.dateLong = DOWS_LONG[d.dow] + ", " + MONTHS[d.m] + " " + d.d;
-    o.label = o.dateLong + " · " + o.time;
+    o.label = [o.dateLong, o.time, o.title].filter(Boolean).join(" · ");
+    // How a session is named inside a sentence, e.g. "the Face Off Session on Monday, Dec 21".
+    o.name = o.title ? "the " + o.title + " on " + o.dateLong : o.dateLong;
     return o;
   }).sort(function (a, b) {
     if (a.date !== b.date) return a.date < b.date ? -1 : 1;
@@ -167,9 +171,11 @@
         foot.appendChild(btn);
       }
 
+      // The date badge is hidden from screen readers, so the heading carries the date for them.
+      var heading = el("h3", {}, s.title ? [el("span", { className: "sr-only", text: s.dateLong + ": " }), s.title] : [s.dateLong]);
       list.appendChild(el("article", { className: "session-card is-" + st }, [
         badge,
-        el("div", { className: "session-body" }, [el("h3", { text: s.dateLong }), meta, foot])
+        el("div", { className: "session-body" }, [heading, meta, foot])
       ]));
     });
   }
@@ -182,21 +188,31 @@
     var checked = {};
     wrap.querySelectorAll("input:checked").forEach(function (i) { checked[i.value] = true; });
     wrap.innerHTML = "";
+    var lastDate = null;
     SESSIONS.forEach(function (s) {
+      // Group the checkboxes under a heading for each day.
+      if (s.date !== lastDate) {
+        lastDate = s.date;
+        wrap.appendChild(el("p", { className: "scheck-day", "aria-hidden": "true", text: s.dateLong }));
+      }
       var st = status(s);
       var input = el("input", { type: "checkbox", name: "sessions", value: s.id });
       if (st !== "open") input.disabled = true;
       else if (checked[s.id]) input.checked = true;
-      var right = st === "full" ? "Full" : st === "closed" ? "Closed" : (s.capacity ? spotsText(s).replace(" of " + s.capacity + " spots", taken(s) !== null && s.capacity - taken(s) === 1 ? " spot" : " spots") : "");
+      var statusText = st === "full" ? "Full" : st === "closed" ? "Closed" : (s.capacity ? spotsText(s).replace(" of " + s.capacity + " spots", taken(s) !== null && s.capacity - taken(s) === 1 ? " spot" : " spots") : "");
+      var price = show(s.price, "");
       var box = el("span", { className: "box" }); box.innerHTML = ICON.check;
-      var sub = [s.time, show(s.price, "")].filter(Boolean).join(" · ");
       wrap.appendChild(el("label", { className: "scheck" }, [
         input, box,
         el("span", { className: "scheck-main" }, [
-          el("span", { className: "scheck-title", text: s.dateLong }),
-          el("span", { className: "scheck-sub", text: sub })
+          el("span", { className: "sr-only", text: s.dateLong + ", " }),
+          el("span", { className: "scheck-title", text: s.title || s.time }),
+          s.title ? el("span", { className: "scheck-sub", text: s.time }) : null
         ]),
-        right ? el("span", { className: "scheck-right" + (st === "full" ? " pill pill-full" : ""), text: right }) : null
+        price || statusText ? el("span", { className: "scheck-right" }, [
+          price ? el("span", { className: "scheck-price", text: price }) : null,
+          statusText ? el("span", { className: st === "full" ? "pill pill-full" : "scheck-status", text: statusText }) : null
+        ]) : null
       ]));
     });
   }
@@ -402,7 +418,7 @@
     return new Promise(function (resolve) {
       setTimeout(function () {
         var full = d.sessions.filter(function (id) { var s = byId[id]; return s && s.capacity && (previewCounts[id] || 0) >= s.capacity; });
-        if (full.length) { resolve({ ok: false, error: "Sorry, " + full.map(function (id) { return byId[id].dateLong; }).join(" and ") + " just filled up. Please uncheck it and try again." }); return; }
+        if (full.length) { resolve({ ok: false, error: "Sorry, " + full.map(function (id) { return byId[id].name; }).join(" and ") + " just filled up. Please uncheck it and try again." }); return; }
         d.sessions.forEach(function (id) { previewCounts[id] = (previewCounts[id] || 0) + 1; });
         resolve({ ok: true, emailSent: false, preview: true });
       }, 700);
@@ -416,8 +432,9 @@
     ul.innerHTML = "";
     d.sessions.map(function (id) { return byId[id]; }).filter(Boolean).forEach(function (s) {
       ul.appendChild(el("li", {}, [
-        el("strong", { text: s.dateLong }), el("br"),
-        el("span", { text: [s.time, show(s.location, "Location TBA")].join(" · ") })
+        el("strong", { text: s.dateLong + " · " + s.time }), el("br"),
+        s.title ? el("span", { text: s.title }) : null, s.title ? el("br") : null,
+        el("span", { className: "muted", text: show(s.location, "Location TBA") })
       ]));
     });
     $("confirm-payment").textContent = CFG.paymentInstructions || "";

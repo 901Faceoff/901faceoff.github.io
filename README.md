@@ -37,7 +37,7 @@ Total time: about 20 minutes.
    **Review permissions** → choose your account → "Google hasn't verified this app" → **Advanced** →
    **Go to Untitled project (unsafe)** → **Allow**.
    *(This is normal for a script you made yourself.)*
-9. The log at the bottom should list your 5 sessions. Your sheet now has a **Signups** tab. ✅
+9. The log at the bottom should list your sessions. Your sheet now has a **Signups** tab. ✅
 10. Click the blue **Deploy** button → **New deployment**.
     - Click the ⚙️ gear next to "Select type" → **Web app**
     - **Execute as:** Me
@@ -68,32 +68,30 @@ Total time: about 20 minutes.
 
 ---
 
-## Part 4: Fill in times, location, price and spots (whenever you're ready)
+## Part 4: Change sessions, price or details (whenever you need to)
 
 Edit **config.js** on GitHub the same way (✏️ pencil → change → **Commit changes**). Changes show on the
 site within about 10 minutes.
 
-**Same location, price and spots for every session.** Find `defaults:` and fill in:
+**Location, price and spots for every session** are under `defaults:`
 ```
-location: "MUS Hyde Stadium, 6191 Park Ave",
+location: "MUS at “The Wall”",
 price: "$40",
-capacity: 12,
+capacity: "TBD",
 ```
-(`capacity` is a plain number with no quotes.)
+To limit spots, change `"TBD"` to a plain number with no quotes, e.g. `capacity: 12,`
 
-**Start times.** Under `sessions:`, change each `"TBD"` to a time. The end time fills in automatically:
+**Sessions** are listed under `sessions:`, one line each. The end time fills in automatically (1 hour):
 ```
-{ id: "dec21-a", date: "2026-12-21", start: "4:00 PM" },
-```
-
-**Add a second time slot on a day.** Copy the line and change the id ending to `-b`:
-```
-{ id: "dec21-a", date: "2026-12-21", start: "4:00 PM" },
-{ id: "dec21-b", date: "2026-12-21", start: "5:30 PM" },
+{ id: "dec21-a", date: "2026-12-21", start: "2:00 PM", title: "Face Off Session" },
 ```
 
-**Also fill in:**
-- `waiverText`: your waiver/consent statement
+**Add a session:** copy a line, give it a new `id`, and change the date, time or title:
+```
+{ id: "dec29-shoot", date: "2026-12-29", start: "12:30 PM", title: "Shooting and Stick Skills Session" },
+```
+
+**Still to fill in:**
 - `paymentInstructions`: how parents pay (shown after sign-up and in their email)
 
 **Changing the logo later:** your logo is `images/logo.webp`. To use a different one, open the **images**
@@ -124,5 +122,10 @@ Instagram → **Edit profile → Links → Add external link**
 - **Close sign-ups:** in config.js set `signupsOpen: false`.
 - **Emails:** free Gmail sends about 100 script emails a day, roughly 50 sign-ups.
   If that runs out, sign-ups still save; only the emails stop.
-- **Edited Code.gs later?** Apps Script → **Deploy → Manage deployments** → ✏️ → Version: **New version** →
-  **Deploy**. That keeps the same URL.
+- **Code.gs changed on GitHub?** Copy it into Apps Script again:
+  1. In your Google Sheet: **Extensions → Apps Script**.
+  2. On GitHub, open **apps-script/Code.gs** and click the **copy** icon.
+  3. In Apps Script, select everything, delete it, paste, and click **💾 Save**.
+     (If you had put an email in `NOTIFY_EMAIL`, put it back in before saving.)
+  4. **Deploy → Manage deployments** → ✏️ → Version: **New version** → **Deploy**.
+     That keeps the same URL. Don't use "New deployment", which would give you a new URL.

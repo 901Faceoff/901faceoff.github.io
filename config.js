@@ -23,7 +23,7 @@ window.FACEOFF_CONFIG = {
 
   /* ---- Branding --------------------------------------------------- */
   businessName: "901 Face Off",
-  tagline: "Specialized faceoff training in Memphis. One-hour, hands-on sessions",
+  tagline: "Specialized faceoff and all around skills training in Memphis. One-hour hands-on sessions",
   logo: "images/logo.webp",       // To use a different logo: upload it to /images and change this, e.g. "images/new-logo.png"
   instagram: "901faceoff",        // No @ sign
   coaches: "Asa Nischwitz and Burke Wade",   // Footer shows "Coached by ..."
@@ -32,28 +32,31 @@ window.FACEOFF_CONFIG = {
   /* ---- Defaults for every session ---------------------------------
      A session uses these unless it has its own value below. */
   defaults: {
-    location: "TBD",              // e.g. "MUS Hyde Stadium, 6191 Park Ave"
+    location: "MUS at “The Wall”",
     price: "$40",                 // e.g. "$40" or "$40 per session"
     capacity: "TBD",              // Number of spots, e.g. 12. "TBD" = no limit yet (shows "Open").
     lengthMinutes: 60
   },
 
   /* ---- Sessions ---------------------------------------------------
-     One line per time slot. To add a second slot on a day, copy the line,
-     give it a NEW id (e.g. "dec21-b"), and set its start time.
+     One line per session. To add one, copy a line and give it a NEW id.
      - id:    never change an id once people have signed up for it.
      - date:  YYYY-MM-DD
-     - start: e.g. "4:00 PM". The end time is worked out from lengthMinutes.
+     - start: e.g. "2:00 PM". The end time is worked out from lengthMinutes.
+     - title: the kind of session. Shown on the site, in emails and in the sheet.
      - You can also add location, price or capacity to any one line to
        override the defaults, e.g.
-       { id: "dec21-b", date: "2026-12-21", start: "6:00 PM", capacity: 8 },
+       { id: "dec29-shoot", date: "2026-12-29", start: "12:30 PM", title: "Shooting and Stick Skills Session", capacity: 8 },
   */
   sessions: [
-    { id: "dec21-a", date: "2026-12-21", start: "TBD" },
-    { id: "dec22-a", date: "2026-12-22", start: "TBD" },
-    { id: "dec23-a", date: "2026-12-23", start: "TBD" },
-    { id: "dec28-a", date: "2026-12-28", start: "TBD" },
-    { id: "dec29-a", date: "2026-12-29", start: "TBD" }
+    { id: "dec21-shoot", date: "2026-12-21", start: "12:30 PM", title: "Shooting and Stick Skills Session" },
+    { id: "dec21-a",     date: "2026-12-21", start: "2:00 PM",  title: "Face Off Session" },
+    { id: "dec22-shoot", date: "2026-12-22", start: "12:30 PM", title: "Shooting and Stick Skills Session" },
+    { id: "dec22-a",     date: "2026-12-22", start: "2:00 PM",  title: "Face Off Session" },
+    { id: "dec23-a",     date: "2026-12-23", start: "2:00 PM",  title: "Face Off Session" },
+    { id: "dec28-shoot", date: "2026-12-28", start: "12:30 PM", title: "Shooting and Stick Skills Session" },
+    { id: "dec28-a",     date: "2026-12-28", start: "2:00 PM",  title: "Face Off Session" },
+    { id: "dec29-a",     date: "2026-12-29", start: "2:00 PM",  title: "Face Off Session" }
   ],
 
   /* ---- Form choices ----------------------------------------------- */
@@ -68,8 +71,8 @@ window.FACEOFF_CONFIG = {
   experienceLevels: ["New", "Some experience", "Experienced"],
 
   /* ---- Waiver / consent (REQUIRED checkbox) -----------------------
-     TBD: Replace with your own statement. Use \n\n for a new paragraph. */
-  waiverText: "TBD: Your waiver / consent statement goes here.",
+     Use \n\n for a new paragraph. */
+  waiverText: "I give permission for my child to take part in 901 Face Off training at Memphis University School (MUS). I understand that lacrosse is a physical contact activity. It can cause injuries, and I accept those risks. To the fullest extent the law allows, I release 901 Face Off coaches, and Memphis University School and its staff from all claims connected to my child's participation.",
   waiverCheckboxLabel: "I am the player's parent or guardian and I agree to the statement above.",
 
   /* ---- Payment (no payments are taken on the site) ----------------

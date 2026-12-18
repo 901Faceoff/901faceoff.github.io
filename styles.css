@@ -38,6 +38,12 @@ body {
 }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
+/* Hidden on screen but still read by screen readers and search engines. */
+.sr-only {
+  position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important;
+  margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important;
+}
 
 h1, h2, h3, legend, .footer-name, .eyebrow, .btn {
   font-family: var(--heading);
@@ -72,7 +78,7 @@ h3 { font-size: 1.2rem; font-weight: 600; }
 }
 .hero-inner { display: flex; flex-direction: column; align-items: center; }
 .logo { width: clamp(140px, 40vw, 170px); height: auto; margin-bottom: 20px; filter: drop-shadow(0 8px 20px rgba(0,0,0,.4)); }
-.eyebrow { color: var(--steel); font-size: .95rem; font-weight: 500; letter-spacing: .12em; margin: 0 0 6px; }
+.eyebrow { color: var(--steel); font-size: .95rem; font-weight: 500; letter-spacing: .12em; margin: 0 0 12px; }
 .hero h1 { color: #fff; font-size: clamp(3rem, 15vw, 5.2rem); font-weight: 700; margin: 0 0 12px; letter-spacing: .01em; }
 .tagline { max-width: 30em; margin: 0 auto 28px; font-size: 1.08rem; color: #DCE6F0; }
 .hero-link { color: #fff; margin-top: 16px; font-size: .95rem; text-underline-offset: 3px; opacity: .85; }
@@ -222,14 +228,24 @@ input:focus, select:focus, textarea:focus {
 .scheck-title { display: block; font-weight: 700; color: var(--navy); }
 .scheck:has(input:disabled) .scheck-title { color: var(--muted); }
 .scheck-sub { display: block; font-size: .88rem; color: var(--muted); }
-.scheck-right { font-size: .85rem; text-align: right; color: var(--muted); white-space: nowrap; }
+.scheck-right {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  font-size: .85rem; color: var(--muted); white-space: nowrap;
+}
+.scheck-price { font-weight: 700; font-size: .95rem; color: var(--navy); }
+.scheck:has(input:disabled) .scheck-price { color: var(--muted); }
+.scheck-day {
+  margin: 10px 0 -2px; font-family: var(--heading); text-transform: uppercase;
+  letter-spacing: .06em; font-size: 1rem; font-weight: 600; color: var(--navy);
+}
+.scheck-day:first-child { margin-top: 0; }
 
 /* Plain checkbox (waiver) */
 .check { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; margin: 14px 0 0; cursor: pointer; }
 .check input { width: 24px; height: 24px; flex: 0 0 24px; margin: 0; accent-color: var(--navy); }
 
 .waiver-box {
-  max-height: 180px; overflow: auto; background: var(--gray); border-radius: 10px;
+  max-height: 360px; overflow: auto; background: var(--gray); border-radius: 10px;
   padding: 14px; font-size: .92rem; color: #354150; white-space: pre-line;
   border: 1px solid var(--gray-line);
 }
